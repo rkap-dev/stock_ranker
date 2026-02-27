@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Ranker</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div id="app">
+  <header>
+    <h1>Stock Ranker</h1>
+    <p class="subtitle">Rank stocks by % return over multiple time periods</p>
+  </header>
+
+  <div id="main-layout">
+
+    <section id="controls">
+
+      <!-- Input: file upload or paste -->
+      <div class="control-group">
+        <label class="section-label">Symbols</label>
+        <div class="input-row">
+          <div class="file-upload-area" id="drop-zone">
+            <input type="file" id="csv-file" accept=".csv,.txt">
+            <span id="file-label">Choose CSV / drag &amp; drop</span>
+          </div>
+          <span class="or-divider">or</span>
+          <textarea
+            id="csv-paste"
+            placeholder="Paste tickers here&#10;AAPL, MSFT, TSLA&#10;one per line or comma-separated"
+            rows="4"
+            spellcheck="false"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Options -->
+      <div class="control-group options-row">
+        <label class="checkbox-label">
+          <input type="checkbox" id="fetch-names">
+          Fetch company names from Yahoo (slower — only for symbols without names)
+        </label>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="button-row">
+        <button id="btn-rank" class="btn btn-primary">Rank Stocks</button>
+        <button id="btn-export" class="btn btn-secondary" disabled>Export CSV</button>
+        <button id="btn-clear" class="btn btn-ghost">Clear</button>
+      </div>
+
+    </section>
+
+    <div id="output-panel">
+
+      <!-- Status bar -->
+      <div id="status-bar" class="hidden"></div>
+
+      <!-- Results -->
+      <div id="results-container" class="hidden">
+        <div class="results-header">
+          <span id="results-summary"></span>
+        </div>
+        <div class="table-scroll">
+          <table id="results-table">
+            <thead>
+              <tr>
+                <th class="col-sym sortable" data-col="symbol">Symbol</th>
+                <th class="col-name sortable" data-col="name">Name</th>
+                <th class="col-return sortable" data-col="6m">6m</th>
+                <th class="col-return sortable" data-col="3m">3m</th>
+                <th class="col-return sortable" data-col="1m">1m</th>
+                <th class="col-return sortable" data-col="2w">2w</th>
+                <th class="col-return sortable" data-col="1w">1w</th>
+                <th class="col-return sortable" data-col="1d">1d</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Errors -->
+      <div id="errors-container" class="hidden">
+        <h3>Fetch Errors</h3>
+        <ul id="errors-list"></ul>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
